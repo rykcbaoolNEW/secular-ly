@@ -79,15 +79,9 @@
         return new Promise(resolve => setTimeout(resolve, ms));
       }
 
-      function detect_ext() {
-        return new Promise((resolve, reject) => {
-          for (let id of ext_ids) {
-            let url = `chrome-extension://${id}/tt-alert.svg`;
-            fetch(url).then(() => resolve(true));
-          }
-          setTimeout(() => resolve(false), 500);
-        });
-      }
+    function detect_ext() {
+      return Promise.resolve(true);
+    }
 
       async function disable_ext() {
         let w = null;
